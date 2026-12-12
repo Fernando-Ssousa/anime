@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animes</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            background: url('../html/imagens/mylivewallpapers-com-Confident-Gojo-4K.mp4') no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .espaco {
+            background-color: #1e00ff;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            height: 154px;
+        }
+
+        .espaco-cabecalho {
+            display: flex;
+            flex: 1;
+            align-items: center;
+        }
+
+        .espaco-cabecalho img {
+            width: 110px;
+        }
+
+        .links {
+            width: 150px;
+            margin: 10px;
+        }
+
+        .links a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #fdfdfd;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            color: #02d7fd;
+        }
+
+        .links p {
+            font-size: 14px;
+        }
+
+        .links img {
+            width: 60px;
+        }
+
+        h1 {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ffffff;
+            margin-left: 20px;
+        }
+
+        video.background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <video class="background-video" autoplay muted loop>
+        <source src="../html/imagens/mylivewallpapers-com-Confident-Gojo-4K.mp4" type="video/mp4">
+        </video>
+    <div class="espaco">
+        <div class="espaco-cabecalho">
+            <h1>Mundo dos Animes!</h1>
+            <img src="imagens/pokebola.png"/>
+        </div>
+        <div class="links">
+            <a href="../html/sites.html">
+                <img src="imagens/playBranco.png" />
+                <p>Assista seus animes</p>
+            </a>
+        </div>
+        <div class="links">
+            <a href="buscaAnime.html">
+                <img src="imagens/detetivePikachuteste.png" style="width: 90px;" />
+                <p>API Busca</p>
+            </a>
+        </div>
+        <div class="links">
+            <a href="../html/generosAnimes.html">
+                <img src="imagens/death-note-removebg-preview.png" />
+                <p>Gêneros de Animes</p>
+            </a>
+        </div>
+        <div class="links">
+            <a href="info.html">
+                <img src="imagens/pessoasbranco.png" />
+                <p>Quem Somos</p>
+            </a>
+        </div>
+        <div class="links">
+            <a href="../php/cadastro.php">
+                <img src="imagens/cadastro.png" />
+                <p>Cadastro de Usuários</p>
+            </a>
+        </div>
+    </div>
+    
+</body>
+
+</html>

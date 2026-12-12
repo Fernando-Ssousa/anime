@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Anime</title>
+    <style>
+        /* Estilos globais */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1e00ff; /* Fundo laranja */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-image: url('../html/imagens/fundoA.png');
+            background-position: center;
+            background-size: 5%;
+        }
+
+        .div-resultados {
+          display: flex;
+          justify-content: center;
+        }
+        
+        h2 {
+          display: flex;
+          justify-content: center;
+          background-color: #fff;
+          padding: 20px;
+          border-radius: 10px;
+          color: #333;
+          margin-top: 40px;
+        }
+
+        /* Formulário */
+        #anime-form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 40px;
+            padding: 25px; /* Aumentando o padding */
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 700px; /* Largura maior para o formulário */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #anime-form h1 {
+          text-align: center;
+            color: #333;
+            margin-top: 40px;
+        }
+
+        #anime-form label {
+            margin-right: 15px; /* Aumentando o espaço entre o rótulo e o campo de texto */
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #anime-form input {
+            padding: 14px; /* Aumentando o padding para mais conforto */
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex-grow: 1;
+            margin-bottom: 30px;
+        }
+
+        #anime-form button {
+            padding: 14px 25px; /* Botão com padding maior */
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #anime-form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Resultados */
+        #anime-list {
+            margin-top: 40px;
+            padding: 0 20px;
+            overflow: hidden; /* Garante que os cards não ultrapassem os limites */
+        }
+
+        #anime-list div {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px; /* Espaço entre os cards */
+            display: flex; /* Flexbox para alinhar imagem e texto */
+            gap: 20px; /* Espaço entre a imagem e o texto */
+            transition: transform 0.3s; /* Efeito suave para transformação */
+        }
+
+        #anime-list div:hover {
+            transform: scale(1.03); /* Menor aumento no hover */
+        }
+
+        #anime-list img {
+            width: 200px; /* Aumentando a largura da imagem */
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Classe para a div interna do conteúdo */
+        .anime-content {
+            display: flex;
+            flex-direction: column; /* Alinha título e sinopse verticalmente */
+            justify-content: flex-start;
+            gap: 15px; /* Espaçamento entre o título e a sinopse */
+            flex-grow: 1; /* Para que ocupe todo o espaço restante */
+        }
+
+        #anime-list h3 {
+            font-size: 32px; /* Aumentando o tamanho do título */
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        #anime-list p {
+            font-size: 16px; /* Aumentando o tamanho do texto */
+            color: #555;
+            margin-top: 10px; /* Dando um pequeno espaço antes da descrição */
+        }
+
+        /* Mensagens de erro ou "sem resultados" */
+        #anime-list p {
+            font-size: 18px;
+            color: #333;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+  <form id="anime-form" onsubmit="return buscarAnime(event);">
+      <h1>Buscar Anime</h1>
+      <label for="anime">Nome do Anime:</label>
+      <input type="text" id="anime" name="anime" required>
+      <button type="submit">Buscar</button>
+  </form>
+
+  <div class="div-resultados"><h2>Resultados</h2></div>
+  <div id="anime-list"></div>
+
+<script>
+function buscarAnime(event) {
+    event.preventDefault();
+
+    const anime = document.getElementById('anime').value;
+    const url = '../php/procuraAnime.php';
+
+    fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: new URLSearchParams({ anime: anime })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const animeList = document.getElementById('anime-list');
+        animeList.innerHTML = ''; // Limpa os resultados anteriores
+
+        if (data.length > 0) {
+            data.forEach(anime => {
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <img src="${anime.image_url}" alt="${anime.title}">
+                    <div class="anime-content">
+                        <h3>${anime.title}</h3>
+                        <p>${anime.synopsis}</p>
+                    </div>
+                `;
+                animeList.appendChild(div);
+            });
+        } else {
+            animeList.innerHTML = '<p>Nenhum resultado encontrado.</p>';
+        }
+    })
+    .catch(error => console.error('Erro:', error));
+}
+</script>
+
+</body>
+</html>

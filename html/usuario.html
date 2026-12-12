@@ -1,0 +1,114 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Usuários</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1e00ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('html/imagens/fundoA.png');
+      background-position: center;
+      background-size: 8%;
+    }
+
+    form {
+      background-color: #fff;
+      border-radius: 10px;
+      width: 640px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    form div {
+      display: flex;
+      align-items: center;
+      margin: 8px;
+    }
+
+    form div label {
+      display: block;
+      font-size: 20px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    form div input {
+      width: 400px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    
+    button {
+      width: 130px;
+      padding: 10px;
+      background: #000;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1e00ff;
+    }
+    
+  </style>
+</head>
+
+
+<body>
+  <center>
+    <form action="#acao" method="post">
+      <div class="form-group row">
+        <label for="" class="col-2 col-form-label">Nome</label>
+        <div class="col-8">
+          <input name="nome" placeholder="digite seu nome" type="text" class="form-control" required="required"
+            value="#nome">
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="" class="col-2 col-form-label">Email</label>
+        <div class="col-8">
+          <input name="email" placeholder="seuemail@algo.com" type="text" class="form-control" required="required"
+            value="#email">
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="text" class="col-2 col-form-label">Login</label>
+        <div class="col-8">
+          <input name="login" placeholder="seu login" type="text" class="form-control" required="required" value="#login">
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="text1" class="col-2 col-form-label">Senha</label>
+        <div class="col-8">
+          <input name="senha" placeholder="sua senha" type="password" class="form-control" required="required"
+            value="#senha">
+        </div>
+      </div>
+      <div class="form-group row">
+        <div class="offset-4 col-3">
+          <button name="submit" type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+      </div>
+      <input name="id" type="hidden" value="#id" />
+      <input name="operacao" type="hidden" value="#op" />
+    </form>
+  </center>
+</body>
+
+</html>

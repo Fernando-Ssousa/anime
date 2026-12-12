@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animes</title>
+  <style>
+    /* Estilos gerais para o corpo da página */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1e00ff;
+      color: #333;
+      background-image: url('../html/imagens/fundoA.png');
+      background-position: center;
+      background-size: 5%;
+    }
+
+    /* Estilo para o título principal */
+    h1 {
+      text-align: center;
+      color: #fbfafa;
+      margin-top: 40px;
+    }
+
+    /* Contêiner principal que envolve os tópicos */
+    .lista-animes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      padding: 20px;
+    }
+
+    /* Estilos para cada tópico */
+    .tópico {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;  /* Limita a largura das caixas */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .tópico:hover {
+      transform: scale(1.05);  /* Adiciona efeito de hover */
+    }
+
+    .tópico h2 {
+      margin-top: 0;
+      color: #333;
+      font-size: 1.6em;
+      text-align: center;
+    }
+
+    /* Estilo para os campos de descrição e imagens */
+    .campo {
+      margin: 10px 0;
+    }
+
+    .campo label {
+      font-weight: bold;
+      font-size: 1.1em;
+      display: block;
+    }
+
+    .campo p {
+      font-size: 1em;
+      line-height: 1.5;
+    }
+
+    .campo img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* Estilo responsivo para telas menores */
+    @media (max-width: 768px) {
+      .tópico {
+        width: 100%;
+        max-width: 500px;  /* Garante que os tópicos ainda se ajustem bem em telas pequenas */
+      }
+
+      .campo img {
+        height: 150px;  /* Reduz a altura das imagens em telas pequenas */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Lista de Tópicos</h1>
+
+  <div class="lista-animes">
+    <!-- Tópico: Shounen -->
+    <div class="tópico">
+      <h2>Shounen</h2>
+      <div class="campo">
+        <label for="descricao1">Focado em um público jovem masculino, geralmente com muita ação e personagens em busca de crescimento pessoal:</label>
+        <p>Naruto é um exemplo clássico deste gênero, com foco em desenvolvimento e amizade.</p>
+      </div>
+      <div class="campo">
+        <img src="https://s2-techtudo.glbimg.com/Zaj7ixuf-E5wIrUL_PdR5wXZ29I=/0x0:910x510/1000x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2024/p/A/Z33KHnRcS95eaQ8d8axA/naruto-uzumaki-qabz-910x510.png" alt="Naruto">
+      </div>
+    </div>
+
+    <!-- Tópico: Shoujo -->
+    <div class="tópico">
+      <h2>Shoujo</h2>
+      <div class="campo">
+        <label for="descricao2">Focado em um público jovem feminino, com histórias que envolvem romance, drama e desenvolvimento emocional:</label>
+        <p>Sailor Moon é um dos maiores sucessos desse gênero, misturando magia e romance.</p>
+      </div>
+      <div class="campo">
+        <img src="https://blackcompany.com.br/wp-content/uploads/2024/03/sailor-moon.jpg" alt="Sailor Moon">
+      </div>
+    </div>
+
+    <!-- Tópico: Seinen -->
+    <div class="tópico">
+      <h2>Seinen</h2>
+      <div class="campo">
+        <label for="descricao3">Para um público masculino adulto, com temas mais complexos, violentos ou psicológicos:</label>
+        <p>Attack on Titan explora temas sombrios e dilemas morais profundos, próprios deste gênero.</p>
+      </div>
+      <div class="campo">
+        <img src="https://roteironerd.com/wp-content/uploads/2022/02/Segunda-Parte-de-Shingeki-no-Kyojin-The-Final-Season-.jpg.webp" alt="Attack on Titan">
+      </div>
+    </div>
+
+    <!-- Tópico: Josei -->
+    <div class="tópico">
+      <h2>Josei</h2>
+      <div class="campo">
+        <label for="descricao4">Para um público feminino adulto, abordando relacionamentos mais maduros e realistas:</label>
+        <p>Paradise Kiss é um exemplo de josei, com um enredo focado em amor e autodescoberta.</p>
+      </div>
+      <div class="campo">
+        <img src="https://blogs.opovo.com.br/tomodachinerds/wp-content/uploads/sites/102/2021/01/eslogam-materias-4-1536x987.jpg" alt="Paradise Kiss">
+      </div>
+    </div>
+
+    <!-- Tópico: Mecha -->
+    <div class="tópico">
+      <h2>Mecha</h2>
+      <div class="campo">
+        <label for="descricao5">Focado em robôs gigantes e batalhas tecnológicas:</label>
+        <p>Darling in the Franxx mistura ação e drama com robôs futuristas em um mundo distópico.</p>
+      </div>
+      <div class="campo">
+        <img src="https://www.animeunited.com.br/oomtumtu/2017/11/original-1024x576.jpg" alt="Darling in the Franxx">
+      </div>
+    </div>
+
+    <!-- Tópico: Isekai -->
+    <div class="tópico">
+      <h2>Isekai</h2>
+      <div class="campo">
+        <label for="descricao6">Gênero onde os personagens são transportados para outro mundo, geralmente em situações de aventura ou combate:</label>
+        <p>Sword Art Online é um exemplo de isekai, explorando realidades virtuais e o conceito de vida e morte.</p>
+      </div>
+      <div class="campo">
+        <img src="https://s2-techtudo.glbimg.com/RsXcwsP7pHmUhmtrmLrGXMjifxw=/0x0:695x434/1000x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2021/8/M/GAE7GISWKHNraHy2OcoA/2016-02-25-sword-art-online-oculus-rift-virtual-reality-1.jpg" alt="Sword Art Online">
+      </div>
+    </div>
+
+    <!-- Tópico: Slice of Life -->
+    <div class="tópico">
+      <h2>Slice of Life</h2>
+      <div class="campo">
+        <label for="descricao7">Focado no cotidiano e nas experiências comuns dos personagens:</label>
+        <p>Clannad é um exemplo clássico de slice of life, com uma história emocional sobre a vida cotidiana.</p>
+      </div>
+      <div class="campo">
+        <img src="https://historiasdeumotaku.wordpress.com/wp-content/uploads/2014/11/kuranado.jpg" alt="Clannad">
+      </div>
+    </div>
+
+    <!-- Tópico: Fantasy -->
+    <div class="tópico">
+      <h2>Fantasy</h2>
+      <div class="campo">
+        <label for="descricao8">Apresenta mundos mágicos e criaturas fantásticas:</label>
+        <p>Fullmetal Alchemist é um exemplo de fantasia, com magia e uma profunda jornada de redenção.</p>
+      </div>
+      <div class="campo">
+        <img src="https://idris.com.br/dev/wp-content/themes/Idris/timthumb.php?src=https://idris.com.br/dev/wp-content/uploads/2018/03/fullmetal-alchemist-brotherhood-thumb.jpg&w=821&h=400&zc=1" alt="Fullmetal Alchemist">
+      </div>
+    </div>
+
+    <!-- Tópico: Horror -->
+    <div class="tópico">
+      <h2>Horror</h2>
+      <div class="campo">
+        <label for="descricao9">Com elementos de terror e mistério, este gênero busca causar medo e tensão:</label>
+        <p>Tokyo Ghoul é um exemplo de horror, com uma história que mistura ação e medo psicológico.</p>
+      </div>
+      <div class="campo">
+        <img src="https://cdn.ome.lt/ZptuBh9xfS6U4bh_SO7LNRMFxik=/987x0/smart/uploads/conteudo/fotos/tokyoghoul.jpg" alt="Tokyo Ghoul">
+      </div>
+    </div>
+
+    <!-- Tópico: Comedy -->
+    <div class="tópico">
+      <h2>Comedy</h2>
+      <div class="campo">
+        <label for="descricao10">Focado em provocar risadas, com situações engraçadas:</label>
+        <p>One Punch Man é uma comédia de ação que faz uma crítica ao gênero de super-heróis com muito humor.</p>
+      </div>
+      <div class="campo">
+        <img src="https://www.animeac.com.br/wp-content/uploads/2024/05/Tudo-Sobre-One-Punch-Man-860x484.jpg.webp" alt="One Punch Man">
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
