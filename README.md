@@ -1,6 +1,6 @@
 # 🎌 Mundo dos Animes
 
-**Última atualização:** 12 de dezembro de 2026
+**Última atualização:** 17 de novembro de 2024
 
 <div style="display: flex; justify-content: center; align-items: center;">
     <img src="./html/imagens/anime.gif" alt="Demonstração do projeto Mundo dos Animes" width="800" />
